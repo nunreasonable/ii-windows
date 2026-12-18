@@ -217,6 +217,14 @@ A 26.1.1.0 vai sair assinada pela SignPath Foundation e com claro/escuro automá
 - **ARM64 experimental (2026-10-22):** o branch `arm64` entrou no `main`. Pacote `ii-windows-<versão>-arm64.zip` nativo (Windows 11 24H2 ou mais novo, por causa do VirtualDesktopAccessor compilado do código-fonte; Windows 10 on ARM fora), compilado e testado só nos runners `windows-11-arm` do GitHub. Um setup só, x64: no ARM64 ele escolhe o zip ARM64 pela arquitetura nativa (`IsWow64Process2`) e, se a release não tem, instala o x64 emulado e mantém a linha ARM64 pras atualizações. O `build.yml` agora faz as duas arquiteturas (o `build-arm64.yml` saiu). Plano e números em notes/arm64-plano.md (local).
 - **26.1.1.1 (2026-11-04):** correções da 26.1.1.0 e duas opções pedidas em issues. O clique esquerdo em app fixado do dock volta a abrir o app: o `DragHandler` do reordenar ficava numa camada por cima do botão e aceitava o press, agora fica no próprio botão (#46). Os popups do Quickshell no Windows passam a ser `FramelessWindowHint` e por isso `WS_EX_LAYERED`, como os painéis: no Windows 11 26300 a janela não-layered com alpha ganhava desfoque inteiro e a prévia do dock virava uma faixa desfocada (#46, sem teste na 26300). Também: widgets arrastam por cima do visualizador, as páginas das Configurações são pré-carregadas depois da primeira, o switch de travar a ordem do dock tem linha própria (#45), a cor do relógio digital tem seletor (Automática, Destaque, Texto; #47) e as larguras que o atalho de coluna do layout Scrolling percorre são configuráveis (`windowsPort.tiling.scrolling.widthPresets`, #49). O Cargo continua em 26.1.1.
 
+## 26.2.0.2 "Misscommunicated Racoon" (2026-12-18)
+
+- Barra do Windows com opção "Esconder por completo" (#69, #71): modo `hidden` no `taskbar.cpp` mantém o auto-ocultar e nunca mostra a barra pela borda.
+- Dock no segundo monitor não vai mais pra trás quando um app está em tela cheia no outro (#72): o `panel_window.cpp` procura a janela que cobre cada monitor em vez de usar só a janela em foco.
+- Game mode não grava mais gaps 0 no config (#73); zera só no tiling nativo enquanto está ligado.
+- Layout Scrolling anima as colunas (#75): 200 ms, só posição, com switch "Animate columns".
+- Seletor de wallpaper com estilos Carousel e Fan e filtro por cor (inspirado no skwd-wall do liixini, MIT). Wallpaper aleatório do Konachan no modo Spicy vai pra pasta Spicy.
+
 ## 26.2.0.1 "Tiptoeing Accordion" (2026-12-09)
 
 - Barra oculta do Windows (#69): com a barra escondida, a lista de janelas da barra é refeita a cada 2 s (uma barra criada depois da partida não ficava na lista e o auto-ocultar do próprio Windows a mostrava); com o auto-ocultar ligado, o `ABM_GETTASKBARPOS` da barra principal pode voltar vazio, e aí a borda sai do retângulo da janela. Testado na win10 com dois monitores.
